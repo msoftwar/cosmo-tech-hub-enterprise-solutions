@@ -411,7 +411,7 @@ export default function Home() {
                   {item.description}
                 </p>
               </motion.div>
-            </FadeInUp>
+            </motion.div>
           ))}
         </div>
       </Section>
