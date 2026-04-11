@@ -419,7 +419,11 @@ export default function Home() {
       {/* Process Section */}
       <Section id="process" dark className="relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern-dark" />
-        <GlowOrb color="purple" size="lg" className="top-1/4 -right-24" />
+        <div ref={parallaxRef3}>
+          <motion.div style={{ transform: `translateY(${offset3}px)` }}>
+            <GlowOrb color="purple" size="lg" className="top-1/4 -right-24" />
+          </motion.div>
+        </div>
         <GlowOrb color="cyan" size="md" className="bottom-1/4 -left-24" />
         
         <FadeInUp className="relative">
@@ -432,14 +436,20 @@ export default function Home() {
 
         <StaggerContainer className="relative mt-16 max-w-3xl mx-auto">
           {processSteps.map((step, index) => (
-            <StaggerItem key={index}>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
               <ProcessStep
                 number={step.number}
                 title={step.title}
                 description={step.description}
                 isLast={index === processSteps.length - 1}
               />
-            </StaggerItem>
+            </motion.div>
           ))}
         </StaggerContainer>
       </Section>

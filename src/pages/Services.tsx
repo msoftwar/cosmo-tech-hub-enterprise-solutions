@@ -14,6 +14,7 @@ import {
   Database,
 } from "lucide-react";
 import {
+  motion,
   FadeInUp,
   StaggerContainer,
   StaggerItem,
@@ -21,6 +22,7 @@ import {
   GlowOrb,
   AnimatedGradientText,
 } from "@/components/ui/motion";
+import { useParallax } from "@/hooks/use-parallax";
 
 const services = [
   {
