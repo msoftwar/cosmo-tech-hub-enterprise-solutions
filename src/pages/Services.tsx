@@ -256,9 +256,9 @@ export default function Services() {
                     ))}
                   </ul>
                 </StaggerContainer>
-          </motion.div>
+              </div>
             </FadeInUp>
-          </div>
+          </motion.div>
         </Section>
       ))}
 
