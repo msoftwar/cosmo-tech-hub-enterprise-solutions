@@ -31,6 +31,7 @@ import {
   HoverScale,
   GlowOrb,
 } from "@/components/ui/motion";
+import { useParallax } from "@/hooks/use-parallax";
 
 const services = [
   {
@@ -159,6 +160,9 @@ const stats = [
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [parallaxRef1, offset1] = useParallax(0.15);
+  const [parallaxRef2, offset2] = useParallax(-0.1);
+  const [parallaxRef3, offset3] = useParallax(0.12);
 
   useEffect(() => {
     const container = scrollContainerRef.current;
