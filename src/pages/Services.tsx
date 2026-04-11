@@ -140,6 +140,8 @@ const services = [
 ];
 
 export default function Services() {
+  const [parallaxRef, parallaxOffset] = useParallax(0.15);
+
   return (
     <Layout>
       {/* Hero Section */}
