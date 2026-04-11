@@ -36,14 +36,14 @@ export function Header() {
   
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-lg shadow-sm border-b border-border"
+          ? "bg-background/80 backdrop-blur-2xl shadow-lg shadow-black/5 border-b border-border/50"
           : "bg-transparent"
       }`}
     >
       <nav className="container-wide">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-18 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <img
@@ -54,20 +54,25 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+          <div className="hidden lg:flex items-center gap-1">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${
+                className={`relative px-3 xl:px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${
                   location.pathname === item.href
-                    ? "text-accent"
+                    ? isOnDarkPage
+                      ? "text-accent bg-white/10"
+                      : "text-accent bg-accent/10"
                     : isOnDarkPage
-                    ? "text-white/80 hover:text-white"
-                    : "text-foreground/80"
+                    ? "text-white/70 hover:text-white hover:bg-white/5"
+                    : "text-foreground/70 hover:text-foreground hover:bg-muted"
                 }`}
               >
                 {item.name}
+                {location.pathname === item.href && (
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-accent" />
+                )}
               </Link>
             ))}
           </div>
@@ -75,23 +80,27 @@ export function Header() {
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
             <Button 
-              variant={isOnDarkPage ? "ghost" : "ghost"} 
+              variant="ghost"
               asChild 
-              className={isOnDarkPage ? "text-white hover:text-white hover:bg-white/10" : ""}
+              className={isOnDarkPage ? "text-white/70 hover:text-white hover:bg-white/10" : ""}
             >
               <a href="tel:+971569949346" className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
                 <span className="hidden xl:inline">Schedule a Call</span>
               </a>
             </Button>
-            <Button variant="gradient" asChild>
+            <Button variant="gradient" asChild className="shadow-lg shadow-brand-purple/20">
               <Link to="/contact">Get a Quote</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className={`lg:hidden p-2 transition-colors ${isOnDarkPage ? "text-white" : "text-foreground"}`}
+            className={`lg:hidden p-2 rounded-lg transition-all duration-300 ${
+              isOnDarkPage 
+                ? "text-white hover:bg-white/10" 
+                : "text-foreground hover:bg-muted"
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -105,16 +114,16 @@ export function Header() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-background border-b border-border shadow-lg animate-fade-in">
-            <div className="container-wide py-4 space-y-2">
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-2xl border-b border-border/50 shadow-2xl animate-fade-in">
+            <div className="container-wide py-4 space-y-1">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`block py-3 text-base font-medium transition-colors ${
+                  className={`block py-3 px-4 rounded-lg text-base font-medium transition-all duration-300 ${
                     location.pathname === item.href
-                      ? "text-accent"
-                      : "text-foreground/80 hover:text-accent"
+                      ? "text-accent bg-accent/10"
+                      : "text-foreground/70 hover:text-accent hover:bg-muted"
                   }`}
                 >
                   {item.name}

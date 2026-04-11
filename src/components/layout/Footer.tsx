@@ -76,16 +76,20 @@ export function Footer() {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl" />
       
       {/* Newsletter / CTA Section */}
-      <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-16 pt-16 pb-12 border-b border-white/10">
+      <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-16 pt-20 pb-16 border-b border-white/10">
         <div className="max-w-4xl mx-auto text-center">
-          <h3 className="text-2xl lg:text-3xl font-heading font-bold text-white mb-4">
-            Ready to Start Your Project?
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-xs text-accent font-semibold uppercase tracking-wider mb-6">
+            <Zap className="h-3 w-3" />
+            Let's Build Something Great
+          </div>
+          <h3 className="text-3xl lg:text-4xl font-heading font-bold text-white mb-5">
+            Ready to Start Your <span className="bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple bg-clip-text text-transparent">Project?</span>
           </h3>
-          <p className="text-white/60 mb-8 max-w-2xl mx-auto">
+          <p className="text-white/50 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
             Let's discuss how we can help transform your business with cutting-edge technology solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="gradient" size="lg" asChild>
+            <Button variant="gradient" size="lg" asChild className="shadow-lg shadow-brand-purple/20">
               <Link to="/contact">
                 Get Free Consultation
                 <ArrowRight className="h-4 w-4" />
