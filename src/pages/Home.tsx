@@ -15,6 +15,10 @@ import {
   Users,
   BarChart3,
   Database,
+  CheckCircle2,
+  TrendingUp,
+  Award,
+  Clock,
 } from "lucide-react";
 import { StarfieldBackground } from "@/components/ui/StarfieldBackground";
 import { HeroVisual } from "@/components/ui/HeroVisual";
@@ -106,7 +110,6 @@ const processSteps = [
   },
 ];
 
-// Organized by category: Frontend, Backend, Databases, Cloud/Mobile
 const techLogos = [
   { name: "React", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", category: "frontend" },
   { name: "Angular", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg", category: "frontend" },
@@ -123,11 +126,40 @@ const techLogos = [
   { name: "Flutter", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg", category: "mobile" },
 ];
 
+const strengths = [
+  {
+    icon: Shield,
+    title: "Enterprise-Grade Security",
+    description: "SOC 2 compliant practices, encrypted data handling, and regular security audits.",
+  },
+  {
+    icon: Zap,
+    title: "Performance Optimized",
+    description: "Sub-second load times, efficient database queries, and scalable architecture.",
+  },
+  {
+    icon: Users,
+    title: "Dedicated Team",
+    description: "Senior engineers assigned to your project with direct communication.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Agile Delivery",
+    description: "Iterative development with bi-weekly demos and continuous feedback loops.",
+  },
+];
+
+const stats = [
+  { value: "10+", label: "Years Experience", icon: Clock },
+  { value: "200+", label: "Solutions Delivered", icon: CheckCircle2 },
+  { value: "50+", label: "Expert Engineers", icon: Users },
+  { value: "15+", label: "Industries Served", icon: Award },
+];
+
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-scroll effect
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -139,37 +171,27 @@ export default function Home() {
     const animate = () => {
       if (!isPaused && container) {
         scrollPosition += scrollSpeed;
-        
         if (scrollPosition >= container.scrollWidth / 2) {
           scrollPosition = 0;
         }
-        
         container.scrollLeft = scrollPosition;
       }
       animationId = requestAnimationFrame(animate);
     };
 
     animationId = requestAnimationFrame(animate);
-
-    return () => {
-      cancelAnimationFrame(animationId);
-    };
+    return () => cancelAnimationFrame(animationId);
   }, [isPaused]);
 
   return (
     <Layout>
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-surface-dark">
-        {/* Starfield Background */}
         <StarfieldBackground />
-        
-        {/* Gradient overlay for readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-surface-dark/30 to-surface-dark/80 z-[2]" />
 
-        {/* Content */}
-        <div className="w-full container-wide relative z-10 pt-32 lg:pt-28">
+        <div className="w-full container-wide relative z-10 pt-36 lg:pt-32">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            {/* Left: Text content */}
             <div className="max-w-2xl">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -229,9 +251,28 @@ export default function Home() {
                   </Button>
                 </HoverScale>
               </motion.div>
+
+              {/* Mini stats row */}
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.8 }}
+                className="mt-12 flex flex-wrap gap-6"
+              >
+                {stats.map((stat, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+                      <stat.icon className="h-4 w-4 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-lg font-bold text-white font-heading">{stat.value}</p>
+                      <p className="text-[10px] text-white/40 uppercase tracking-wider">{stat.label}</p>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
             </div>
 
-            {/* Right: Visual element */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -247,7 +288,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
-            className="mt-16 lg:mt-24 pt-8 border-t border-white/10"
+            className="mt-16 lg:mt-20 pt-8 border-t border-white/10"
           >
             <div className="flex items-center justify-between mb-6">
               <p className="text-xs text-white/40 uppercase tracking-widest font-mono">
@@ -270,11 +311,7 @@ export default function Home() {
                   className="flex flex-col items-center gap-2 shrink-0"
                 >
                   <div className="w-14 h-14 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 p-3 flex items-center justify-center hover:bg-white/10 hover:border-brand-cyan/50 transition-all duration-300 hover:shadow-lg hover:shadow-brand-cyan/20">
-                    <img
-                      src={tech.url}
-                      alt={tech.name}
-                      className="h-full w-auto"
-                    />
+                    <img src={tech.url} alt={tech.name} className="h-full w-auto" />
                   </div>
                   <span className="text-[10px] text-white/50 whitespace-nowrap font-mono">
                     {tech.name}
@@ -300,17 +337,15 @@ export default function Home() {
           />
         </FadeInUp>
 
-        <StaggerContainer className="relative mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <StaggerContainer className="relative mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <StaggerItem key={index}>
-              <HoverScale>
-                <ServiceCard
-                  icon={service.icon}
-                  title={service.title}
-                  description={service.description}
-                  features={service.features}
-                />
-              </HoverScale>
+              <ServiceCard
+                icon={service.icon}
+                title={service.title}
+                description={service.description}
+                features={service.features}
+              />
             </StaggerItem>
           ))}
         </StaggerContainer>
@@ -329,83 +364,34 @@ export default function Home() {
       <Section className="relative overflow-hidden">
         <div className="absolute inset-0 gradient-mesh" />
         
-        <div className="relative grid lg:grid-cols-2 gap-16 items-center">
-          <FadeInUp>
-            <SectionHeader
-              eyebrow="Why Cosmo Tech Hub"
-              title="Engineering Excellence Meets Business Understanding"
-              description="We combine deep technical expertise with a strategic approach to deliver solutions that create real value."
-              centered={false}
-            />
+        <FadeInUp className="relative">
+          <SectionHeader
+            eyebrow="Why Cosmo Tech Hub"
+            title="Engineering Excellence Meets Business Understanding"
+            description="We combine deep technical expertise with a strategic approach to deliver solutions that create real value."
+          />
+        </FadeInUp>
 
-            <StaggerContainer className="mt-10 space-y-4">
-              {[
-                {
-                  icon: Shield,
-                  title: "Enterprise-Grade Security",
-                  description:
-                    "SOC 2 compliant practices, encrypted data handling, and regular security audits.",
-                },
-                {
-                  icon: Zap,
-                  title: "Performance Optimized",
-                  description:
-                    "Sub-second load times, efficient database queries, and scalable architecture.",
-                },
-                {
-                  icon: Users,
-                  title: "Dedicated Team",
-                  description:
-                    "Senior engineers assigned to your project with direct communication.",
-                },
-              ].map((item, index) => (
-                <StaggerItem key={index}>
-                  <motion.div 
-                    className="flex gap-4 p-5 rounded-2xl bg-card border border-border/50 hover:border-accent/30 transition-all duration-500 hover:shadow-lg hover:shadow-accent/5"
-                    whileHover={{ x: 10 }}
-                  >
-                    <div className="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-purple flex items-center justify-center shadow-lg shadow-brand-cyan/20">
-                      <item.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-heading font-semibold text-foreground mb-1">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm text-muted-foreground">
-                        {item.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </FadeInUp>
-
-          <FadeInUp delay={0.2}>
-            <div className="relative">
-              <div className="aspect-square rounded-3xl bg-gradient-to-br from-card to-secondary/50 border border-border/50 p-8 flex items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 grid-pattern opacity-50" />
-                <GlowOrb color="cyan" size="md" className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                <div className="text-center relative z-10">
-                  <motion.div 
-                    className="text-7xl lg:text-8xl font-heading font-bold gradient-brand-text mb-4"
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, type: "spring" }}
-                  >
-                    10+
-                  </motion.div>
-                  <p className="text-xl text-muted-foreground">
-                    Years of Experience
-                  </p>
-                  <p className="text-sm text-muted-foreground/60 mt-2">
-                    Delivering Excellence Since 2014
-                  </p>
+        <div className="relative mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {strengths.map((item, index) => (
+            <FadeInUp key={index} delay={index * 0.1}>
+              <motion.div 
+                className="group relative p-6 rounded-2xl bg-card border border-border/50 hover:border-accent/30 transition-all duration-500 hover:shadow-xl hover:shadow-accent/5 text-center h-full"
+                whileHover={{ y: -8 }}
+              >
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-cyan/10 to-brand-purple/10 border border-accent/20 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-accent/40 transition-all duration-300">
+                  <item.icon className="h-7 w-7 text-accent" />
                 </div>
-              </div>
-            </div>
-          </FadeInUp>
+                <h4 className="font-heading font-semibold text-foreground mb-2">
+                  {item.title}
+                </h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.description}
+                </p>
+              </motion.div>
+            </FadeInUp>
+          ))}
         </div>
       </Section>
 
@@ -413,6 +399,7 @@ export default function Home() {
       <Section id="process" dark className="relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern-dark" />
         <GlowOrb color="purple" size="lg" className="top-1/4 -right-24" />
+        <GlowOrb color="cyan" size="md" className="bottom-1/4 -left-24" />
         
         <FadeInUp className="relative">
           <SectionHeader
