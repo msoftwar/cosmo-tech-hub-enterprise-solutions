@@ -14,6 +14,7 @@ import {
   Database,
 } from "lucide-react";
 import {
+  motion,
   FadeInUp,
   StaggerContainer,
   StaggerItem,
@@ -21,6 +22,7 @@ import {
   GlowOrb,
   AnimatedGradientText,
 } from "@/components/ui/motion";
+import { useParallax } from "@/hooks/use-parallax";
 
 const services = [
   {
@@ -138,6 +140,8 @@ const services = [
 ];
 
 export default function Services() {
+  const [parallaxRef, parallaxOffset] = useParallax(0.15);
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -170,7 +174,13 @@ export default function Services() {
           {index % 2 === 1 && (
             <GlowOrb color="accent" size="md" className="top-1/2 right-0 -translate-y-1/2" />
           )}
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <motion.div 
+            className="grid lg:grid-cols-2 gap-16 items-start"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5 }}
+          >
             <FadeInUp className={index % 2 === 1 ? "lg:order-2" : ""}>
               <div className="flex items-center gap-4 mb-6">
                 <HoverScale>
@@ -248,7 +258,7 @@ export default function Services() {
                 </StaggerContainer>
               </div>
             </FadeInUp>
-          </div>
+          </motion.div>
         </Section>
       ))}
 

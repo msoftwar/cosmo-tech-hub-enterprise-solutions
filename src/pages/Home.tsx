@@ -31,6 +31,7 @@ import {
   HoverScale,
   GlowOrb,
 } from "@/components/ui/motion";
+import { useParallax } from "@/hooks/use-parallax";
 
 const services = [
   {
@@ -159,6 +160,9 @@ const stats = [
 export default function Home() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [parallaxRef1, offset1] = useParallax(0.15);
+  const [parallaxRef2, offset2] = useParallax(-0.1);
+  const [parallaxRef3, offset3] = useParallax(0.12);
 
   useEffect(() => {
     const container = scrollContainerRef.current;
@@ -326,7 +330,11 @@ export default function Home() {
       {/* Services Section */}
       <Section id="services" dark className="relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern-dark" />
-        <GlowOrb color="cyan" size="xl" className="top-0 -left-48" />
+        <div ref={parallaxRef1}>
+          <motion.div style={{ transform: `translateY(${offset1}px)` }}>
+            <GlowOrb color="cyan" size="xl" className="top-0 -left-48" />
+          </motion.div>
+        </div>
         <GlowOrb color="purple" size="lg" className="bottom-0 right-0" />
         
         <FadeInUp className="relative">
@@ -340,12 +348,19 @@ export default function Home() {
         <StaggerContainer className="relative mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <StaggerItem key={index}>
-              <ServiceCard
-                icon={service.icon}
-                title={service.title}
-                description={service.description}
-                features={service.features}
-              />
+              <motion.div
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                initial={{ opacity: 0, y: 60, rotateX: 8 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ServiceCard
+                  icon={service.icon}
+                  title={service.title}
+                  description={service.description}
+                  features={service.features}
+                />
+              </motion.div>
             </StaggerItem>
           ))}
         </StaggerContainer>
@@ -372,12 +387,18 @@ export default function Home() {
           />
         </FadeInUp>
 
-        <div className="relative mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div ref={parallaxRef2} className="relative mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {strengths.map((item, index) => (
-            <FadeInUp key={index} delay={index * 0.1}>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
               <motion.div 
                 className="group relative p-6 rounded-2xl bg-card border border-border/50 hover:border-accent/30 transition-all duration-500 hover:shadow-xl hover:shadow-accent/5 text-center h-full"
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -8, transition: { type: "spring", stiffness: 300 } }}
               >
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-cyan/10 to-brand-purple/10 border border-accent/20 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-accent/40 transition-all duration-300">
@@ -390,7 +411,7 @@ export default function Home() {
                   {item.description}
                 </p>
               </motion.div>
-            </FadeInUp>
+            </motion.div>
           ))}
         </div>
       </Section>
@@ -398,7 +419,11 @@ export default function Home() {
       {/* Process Section */}
       <Section id="process" dark className="relative overflow-hidden">
         <div className="absolute inset-0 grid-pattern-dark" />
-        <GlowOrb color="purple" size="lg" className="top-1/4 -right-24" />
+        <div ref={parallaxRef3}>
+          <motion.div style={{ transform: `translateY(${offset3}px)` }}>
+            <GlowOrb color="purple" size="lg" className="top-1/4 -right-24" />
+          </motion.div>
+        </div>
         <GlowOrb color="cyan" size="md" className="bottom-1/4 -left-24" />
         
         <FadeInUp className="relative">
@@ -411,14 +436,20 @@ export default function Home() {
 
         <StaggerContainer className="relative mt-16 max-w-3xl mx-auto">
           {processSteps.map((step, index) => (
-            <StaggerItem key={index}>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
               <ProcessStep
                 number={step.number}
                 title={step.title}
                 description={step.description}
                 isLast={index === processSteps.length - 1}
               />
-            </StaggerItem>
+            </motion.div>
           ))}
         </StaggerContainer>
       </Section>
