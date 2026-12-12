@@ -6,56 +6,56 @@
 
 @layer base {
   :root {
-    /* Modern Cyber-Tech Palette */
-    --background: 220 20% 97%;
-    --foreground: 220 30% 10%;
-    
+    /* Enterprise Indigo Palette */
+    --background: 235 20% 97%;
+    --foreground: 235 30% 10%;
+
     --card: 0 0% 100%;
-    --card-foreground: 220 30% 10%;
-    
+    --card-foreground: 235 30% 10%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 220 30% 10%;
-    
+    --popover-foreground: 235 30% 10%;
+
     /* Primary: Deep space */
-    --primary: 220 30% 10%;
+    --primary: 235 30% 10%;
     --primary-foreground: 0 0% 100%;
-    
+
     /* Secondary: Soft gray */
-    --secondary: 220 20% 94%;
-    --secondary-foreground: 220 30% 10%;
-    
-    --muted: 220 20% 94%;
-    --muted-foreground: 220 15% 45%;
-    
-    /* Accent: Electric cyan-blue */
-    --accent: 200 100% 50%;
+    --secondary: 235 20% 94%;
+    --secondary-foreground: 235 30% 10%;
+
+    --muted: 235 20% 94%;
+    --muted-foreground: 235 15% 45%;
+
+    /* Accent: Refined indigo */
+    --accent: 243 75% 58%;
     --accent-foreground: 0 0% 100%;
-    
-    /* Brand gradient colors - vibrant tech palette */
+
+    /* Brand gradient colors - indigo/violet family, kept tight for cohesion */
     --brand-red: 350 90% 55%;
-    --brand-blue: 200 100% 50%;
-    --brand-purple: 265 90% 60%;
-    --brand-cyan: 180 100% 45%;
-    --brand-pink: 320 90% 60%;
-    
+    --brand-blue: 221 83% 56%;
+    --brand-purple: 258 85% 64%;
+    --brand-cyan: 235 88% 65%;
+    --brand-pink: 320 80% 62%;
+
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 200 100% 50%;
-    
+
+    --border: 235 20% 88%;
+    --input: 235 20% 88%;
+    --ring: 243 75% 58%;
+
     --radius: 0.75rem;
-    
+
     /* Dark surface for sections */
-    --surface-dark: 220 30% 6%;
-    --surface-dark-foreground: 220 20% 95%;
-    
+    --surface-dark: 235 32% 6%;
+    --surface-dark-foreground: 235 20% 95%;
+
     /* Glow colors */
-    --glow-cyan: 180 100% 50%;
-    --glow-purple: 265 90% 60%;
-    --glow-pink: 320 90% 60%;
-    
+    --glow-cyan: 243 85% 62%;
+    --glow-purple: 258 85% 64%;
+    --glow-pink: 320 80% 62%;
+
     /* Sidebar */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -63,50 +63,50 @@
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 20% 88%;
-    --sidebar-ring: 200 100% 50%;
+    --sidebar-border: 235 20% 88%;
+    --sidebar-ring: 243 75% 58%;
   }
 
   .dark {
-    --background: 220 30% 4%;
-    --foreground: 220 20% 95%;
-    
-    --card: 220 30% 7%;
-    --card-foreground: 220 20% 95%;
-    
-    --popover: 220 30% 7%;
-    --popover-foreground: 220 20% 95%;
-    
+    --background: 235 32% 4%;
+    --foreground: 235 20% 95%;
+
+    --card: 235 32% 7%;
+    --card-foreground: 235 20% 95%;
+
+    --popover: 235 32% 7%;
+    --popover-foreground: 235 20% 95%;
+
     --primary: 0 0% 100%;
-    --primary-foreground: 220 30% 6%;
-    
-    --secondary: 220 30% 12%;
-    --secondary-foreground: 220 20% 95%;
-    
-    --muted: 220 30% 12%;
-    --muted-foreground: 220 15% 55%;
-    
-    --accent: 200 100% 55%;
+    --primary-foreground: 235 32% 6%;
+
+    --secondary: 235 32% 12%;
+    --secondary-foreground: 235 20% 95%;
+
+    --muted: 235 32% 12%;
+    --muted-foreground: 235 15% 55%;
+
+    --accent: 243 85% 66%;
     --accent-foreground: 0 0% 100%;
-    
+
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;
-    
-    --border: 220 30% 15%;
-    --input: 220 30% 15%;
-    --ring: 200 100% 55%;
-    
-    --surface-dark: 220 30% 3%;
-    --surface-dark-foreground: 220 20% 95%;
-    
-    --sidebar-background: 220 30% 4%;
-    --sidebar-foreground: 220 20% 95%;
-    --sidebar-primary: 200 100% 55%;
+
+    --border: 235 32% 15%;
+    --input: 235 32% 15%;
+    --ring: 243 85% 66%;
+
+    --surface-dark: 235 32% 3%;
+    --surface-dark-foreground: 235 20% 95%;
+
+    --sidebar-background: 235 32% 4%;
+    --sidebar-foreground: 235 20% 95%;
+    --sidebar-primary: 243 85% 66%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 30% 10%;
-    --sidebar-accent-foreground: 220 20% 95%;
-    --sidebar-border: 220 30% 15%;
-    --sidebar-ring: 200 100% 55%;
+    --sidebar-accent: 235 32% 10%;
+    --sidebar-accent-foreground: 235 20% 95%;
+    --sidebar-border: 235 32% 15%;
+    --sidebar-ring: 243 85% 66%;
   }
 }
 
@@ -178,9 +178,9 @@
   }
   
   .grid-pattern-dark {
-    background-image: 
-      linear-gradient(to right, hsl(200 100% 50% / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(200 100% 50% / 0.05) 1px, transparent 1px);
+    background-image:
+      linear-gradient(to right, hsl(243 75% 58% / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(243 75% 58% / 0.06) 1px, transparent 1px);
     background-size: 40px 40px;
   }
   
@@ -382,7 +382,7 @@
   
   /* Text sizes - bolder */
   .text-display {
-    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-heading font-bold leading-[1.1] tracking-tighter;
+    @apply text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-[1.15] tracking-tight;
   }
   
   .text-headline {

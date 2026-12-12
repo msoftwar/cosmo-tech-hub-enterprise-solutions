@@ -179,8 +179,8 @@ export function StarfieldBackground() {
         canvas.height * 0.7,
         250
       );
-      nebulaGradient2.addColorStop(0, "rgba(6, 182, 212, 0.06)");
-      nebulaGradient2.addColorStop(0.5, "rgba(6, 182, 212, 0.02)");
+      nebulaGradient2.addColorStop(0, "rgba(79, 70, 229, 0.07)");
+      nebulaGradient2.addColorStop(0.5, "rgba(79, 70, 229, 0.025)");
       nebulaGradient2.addColorStop(1, "transparent");
       ctx.fillStyle = nebulaGradient2;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
