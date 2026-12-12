@@ -206,7 +206,7 @@ export function AnimatedGradientText({
   return (
     <motion.span
       className={cn(
-        "bg-gradient-to-r from-brand-red via-brand-purple to-brand-blue bg-[length:200%_auto] bg-clip-text text-transparent",
+        "bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple bg-[length:200%_auto] bg-clip-text text-transparent",
         className
       )}
       animate={{ backgroundPosition: ["0% center", "200% center"] }}

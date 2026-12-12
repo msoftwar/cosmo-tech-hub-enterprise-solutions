@@ -100,7 +100,7 @@ export default function About() {
                     <ArrowRight className="h-5 w-5" />
                   </Link>
                 </Button>
-                <Button variant="gradient" size="xl" asChild className="bg-gradient-to-r from-brand-purple to-brand-cyan">
+                <Button variant="outline-light" size="xl" asChild>
                   <Link to="/case-studies">View Our Work</Link>
                 </Button>
               </div>

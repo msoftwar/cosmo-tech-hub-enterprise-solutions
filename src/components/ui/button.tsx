@@ -16,7 +16,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         // Brand variants
-        gradient: "bg-gradient-to-r from-brand-red via-brand-purple to-brand-blue text-white hover:shadow-xl hover:shadow-brand-purple/25 hover:-translate-y-0.5",
+        gradient: "bg-gradient-to-r from-brand-cyan via-brand-blue to-brand-purple text-white hover:shadow-xl hover:shadow-accent/20 hover:-translate-y-0.5",
         "outline-light": "border-2 border-white/80 text-white bg-transparent hover:bg-white hover:text-primary",
         accent: "bg-accent text-accent-foreground hover:bg-accent/90 hover:shadow-lg hover:shadow-accent/25",
       },

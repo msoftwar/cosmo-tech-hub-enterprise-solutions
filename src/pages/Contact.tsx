@@ -89,6 +89,9 @@ const contactFormSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
 
+// Web3Forms access key — tied to contact@cosmotechhub.com at https://web3forms.com
+const WEB3FORMS_ACCESS_KEY = "25d6b95c-a493-4680-b8b1-220dd3bf0be6";
+
 // Sanitize input to prevent XSS
 const sanitizeInput = (input: string): string => {
   return input
@@ -102,6 +105,7 @@ const sanitizeInput = (input: string): string => {
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
   const [formData, setFormData] = useState<ContactFormData>({
     firstName: "",
@@ -134,6 +138,7 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     setErrors({});
+    setSubmitError(null);
 
     try {
       // Validate all fields
@@ -150,24 +155,28 @@ export default function Contact() {
         message: sanitizeInput(validatedData.message),
       };
 
-      // Create mailto link with form data
-      const subject = encodeURIComponent(
-        `New Project Inquiry - ${sanitizedData.service}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${sanitizedData.firstName} ${sanitizedData.lastName}\n` +
-          `Email: ${sanitizedData.email}\n` +
-          `Company: ${sanitizedData.company || "Not provided"}\n` +
-          `Service: ${sanitizedData.service}\n` +
-          `Budget: ${sanitizedData.budget || "Not specified"}\n\n` +
-          `Project Details:\n${sanitizedData.message}`
-      );
+      // Submit via Web3Forms (free form-delivery API; no backend required)
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Project Inquiry - ${sanitizedData.service}`,
+          from_name: `${sanitizedData.firstName} ${sanitizedData.lastName}`,
+          email: sanitizedData.email,
+          replyto: sanitizedData.email,
+          company: sanitizedData.company || "Not provided",
+          service: sanitizedData.service,
+          budget: sanitizedData.budget || "Not specified",
+          message: sanitizedData.message,
+        }),
+      });
 
-      // Open mail client
-      window.location.href = `mailto:mmatiullah552@gmail.com?subject=${subject}&body=${body}`;
+      const result = await response.json();
+      if (!result.success) {
+        throw new Error(result.message || "Submission failed");
+      }
 
-      // Show success after a brief delay
-      await new Promise((resolve) => setTimeout(resolve, 1000));
       setIsSubmitted(true);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -177,6 +186,10 @@ export default function Contact() {
           fieldErrors[field] = err.message;
         });
         setErrors(fieldErrors);
+      } else {
+        setSubmitError(
+          "Something went wrong sending your message. Please email us directly at contact@cosmotechhub.com."
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -281,11 +294,12 @@ export default function Contact() {
                   </div>
                   <h3 className="text-xl md:text-title font-heading font-bold mb-3 md:mb-4">Thank You!</h3>
                   <p className="text-sm md:text-base text-muted-foreground max-w-md mx-auto">
-                    Your email client should have opened with the message. If not, 
-                    please email us directly at{" "}
-                    <a href="mailto:mmatiullah552@gmail.com" className="text-accent hover:underline">
-                      mmatiullah552@gmail.com
-                    </a>
+                    Your message has been sent to our team. We'll get back to you
+                    within 24 hours. If you don't hear from us, email{" "}
+                    <a href="mailto:contact@cosmotechhub.com" className="text-accent hover:underline">
+                      contact@cosmotechhub.com
+                    </a>{" "}
+                    directly.
                   </p>
                   <Button
                     variant="outline"
@@ -429,6 +443,13 @@ export default function Contact() {
                       </p>
                     )}
                   </div>
+
+                  {submitError && (
+                    <p className="text-sm text-red-500 flex items-center gap-2 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                      <AlertCircle className="h-4 w-4 shrink-0" />
+                      {submitError}
+                    </p>
+                  )}
 
                   <Button
                     type="submit"

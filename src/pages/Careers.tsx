@@ -42,9 +42,8 @@ export default function Careers() {
         <StarfieldBackground />
         
         {/* Animated Glow Orbs */}
-        <GlowOrb color="purple" size="xl" className="-top-20 -right-20 opacity-40" />
-        <GlowOrb color="cyan" size="xl" className="-bottom-40 -left-40 opacity-30" />
-        <GlowOrb color="accent" size="lg" className="top-1/2 right-1/4 opacity-20" />
+        <GlowOrb color="purple" size="xl" className="-top-20 -right-20 opacity-25" />
+        <GlowOrb color="cyan" size="xl" className="-bottom-40 -left-40 opacity-20" />
         
         {/* Floating Icons Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -141,7 +140,7 @@ export default function Careers() {
                         Contact Us
                       </Link>
                     </Button>
-                    <Button size="xl" asChild className="bg-gradient-to-r from-brand-cyan to-brand-purple text-white border-0 hover:opacity-90">
+                    <Button variant="outline-light" size="xl" asChild>
                       <Link to="/about">
                         Learn About Us
                         <ArrowRight className="h-5 w-5 ml-2" />

@@ -158,10 +158,10 @@ export default function PrivacyPolicy() {
                   If you have any questions about this Privacy Policy or our data practices, please contact us at:
                 </p>
                 <a
-                  href="mailto:mmatiullah552@gmail.com"
+                  href="mailto:contact@cosmotechhub.com"
                   className="text-accent hover:underline font-medium"
                 >
-                  mmatiullah552@gmail.com
+                  contact@cosmotechhub.com
                 </a>
               </div>
             </div>
