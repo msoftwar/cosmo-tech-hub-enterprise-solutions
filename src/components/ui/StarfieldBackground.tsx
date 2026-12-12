@@ -29,7 +29,7 @@ export function StarfieldBackground() {
     window.addEventListener("resize", resizeCanvas);
 
     // Initialize stars
-    const starCount = 200;
+    const starCount = 140;
     starsRef.current = Array.from({ length: starCount }, () => ({
       x: Math.random() * canvas.width - canvas.width / 2,
       y: Math.random() * canvas.height - canvas.height / 2,
@@ -42,7 +42,7 @@ export function StarfieldBackground() {
     const shootingStars: { x: number; y: number; length: number; speed: number; opacity: number }[] = [];
 
     const createShootingStar = () => {
-      if (Math.random() < 0.01 && shootingStars.length < 3) {
+      if (Math.random() < 0.003 && shootingStars.length < 1) {
         shootingStars.push({
           x: Math.random() * canvas.width,
           y: 0,

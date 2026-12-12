@@ -256,22 +256,21 @@ export default function Home() {
                 </HoverScale>
               </motion.div>
 
-              {/* Mini stats row */}
-              <motion.div 
+              {/* Stat bar */}
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
-                className="mt-12 flex flex-wrap gap-6"
+                className="mt-14 flex flex-wrap items-center divide-x divide-white/10"
               >
-                {stats.map((stat, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
-                      <stat.icon className="h-4 w-4 text-accent" />
-                    </div>
-                    <div>
-                      <p className="text-lg font-bold text-white font-heading">{stat.value}</p>
-                      <p className="text-[10px] text-white/40 uppercase tracking-wider">{stat.label}</p>
-                    </div>
+                {stats.map((stat) => (
+                  <div key={stat.label} className="px-6 first:pl-0">
+                    <p className="text-2xl lg:text-3xl font-bold text-white font-heading leading-none">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1.5 text-[11px] text-white/40 uppercase tracking-wider">
+                      {stat.label}
+                    </p>
                   </div>
                 ))}
               </motion.div>
